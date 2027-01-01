@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guitar Triads Tutor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🎸</div>
+      <div class="brand-text">
+        <h1>Guitar Triads Tutor</h1>
+        <p class="tagline">String-set voicings, inversions, and scale overlays</p>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab active" role="tab" data-tab="triads" aria-selected="true">Triads</button>
+      <button class="tab" role="tab" data-tab="triadscale" aria-selected="false">Triad-Scale</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Tab 1: Triads Explorer & Voicings -->
+    <section id="tab-triads" class="tab-panel active" role="tabpanel">
+      <div class="toolbar">
+        <div class="field">
+          <label for="triad-root">Root</label>
+          <select id="triad-root"></select>
+        </div>
+
+        <div class="field">
+          <label for="triad-quality">Quality</label>
+          <select id="triad-quality"></select>
+        </div>
+
+        <div class="field">
+          <label for="triad-stringset">String Set</label>
+          <select id="triad-stringset"></select>
+        </div>
+
+        <div class="field">
+          <label for="triad-inversion">Inversion</label>
+          <select id="triad-inversion"></select>
+        </div>
+
+        <div class="field">
+          <label for="triad-frets">Frets</label>
+          <select id="triad-frets">
+            <option value="12">12</option>
+            <option value="15" selected>15</option>
+            <option value="22">22</option>
+            <option value="24">24</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Labels</span>
+          <div id="triad-display" class="segmented">
+            <button type="button" data-mode="interval" class="active">Intervals</button>
+            <button type="button" data-mode="note">Notes</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Options</span>
+          <div class="toggle-group">
+            <button type="button" id="triad-ghost" class="btn toggle" aria-pressed="false">Ghost</button>
+            <button type="button" id="triad-flip" class="btn toggle" aria-pressed="false">Flip</button>
+            <button type="button" id="triad-accidental" class="btn toggle" aria-pressed="false">Flats</button>
+            <button type="button" id="play-inversions" class="btn">Play Inversions</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend" aria-label="Fretboard legend">
+        <span class="legend-item"><span class="swatch root"></span>Root</span>
+        <span class="legend-item"><span class="swatch chord"></span>Triad tone</span>
+        <span class="legend-item"><span class="swatch scale"></span>Scale tone</span>
+        <span class="legend-item"><span class="swatch ghost"></span>Ghost</span>
+      </div>
+
+      <div class="fretboard-wrap">
+        <div id="triad-fretboard"></div>
+      </div>
+
+      <section id="triad-info" class="scale-info"></section>
+
+      <div class="chords-layout" style="margin-top: 20px;">
+        <div id="voicing-grid" class="chord-grid"></div>
+        <aside id="voicing-detail" class="chord-detail"></aside>
+      </div>
+    </section>
+
+    <!-- Tab 2: Triad-Scale Overlay -->
+    <section id="tab-triadscale" class="tab-panel" role="tabpanel">
+      <div class="toolbar">
+        <div class="field">
+          <label for="cs-root">Root</label>
+          <select id="cs-root"></select>
+        </div>
+
+        <div class="field">
+          <label for="cs-quality">Quality</label>
+          <select id="cs-quality"></select>
+        </div>
+
+        <div class="field">
+          <label for="cs-stringset">String Set</label>
+          <select id="cs-stringset"></select>
+        </div>
+      </div>
+
+      <div class="cs-layout">
+        <aside class="cs-sidebar">
+          <div id="cs-chord-notes" class="panel"></div>
+          <div id="cs-scale-list" class="panel"></div>
+        </aside>
+
+        <div class="cs-main">
+          <div class="fretboard-wrap">
+            <div id="cs-fretboard"></div>
+          </div>
+          <section id="cs-info" class="scale-info"></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    Click any note on the fretboard to pluck · Select a voicing card to arpeggiate
+  </footer>
+
+  <script src="js/theory.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fretboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
