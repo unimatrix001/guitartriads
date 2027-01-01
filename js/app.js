@@ -109,7 +109,7 @@
       btn.addEventListener("click", function () {
         state.selectedVoicing = parseInt(btn.dataset.idx, 10);
         const v = voicings[state.selectedVoicing];
-        if (v && global.AudioEngine) AudioEngine.playArpeggio(v.midiList, 160);
+        if (v && window.AudioEngine) AudioEngine.playArpeggio(v.midiList, 160);
         renderTriad();
       });
     });
@@ -144,7 +144,7 @@
     renderChordDiagram($("#detail-diagram"), v, { big: true });
 
     $("#play-voicing").addEventListener("click", function () {
-      if (global.AudioEngine) AudioEngine.playArpeggio(v.midiList, 180);
+      if (window.AudioEngine) AudioEngine.playArpeggio(v.midiList, 180);
     });
 
     $$(".chip", detail).forEach(function (chip) {
@@ -213,7 +213,7 @@
   }
 
   function switchTab(name) {
-    if (global.AudioEngine) AudioEngine.stopSequence();
+    if (window.AudioEngine) AudioEngine.stopSequence();
     $$(".tab").forEach(function (t) { t.classList.toggle("active", t.dataset.tab === name); });
     $$(".tab-panel").forEach(function (p) { p.classList.toggle("active", p.id === "tab-" + name); });
     if (name === "triads") renderTriad();
@@ -271,7 +271,7 @@
 
     $("#play-inversions").addEventListener("click", function () {
       const list = currentVoicings();
-      if (global.AudioEngine) {
+      if (window.AudioEngine) {
         AudioEngine.playInversions(list, function (v, idx) {
           state.selectedVoicing = idx;
           renderTriad();

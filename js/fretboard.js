@@ -142,15 +142,15 @@
     const big = Boolean(opts && opts.big);
     const width = big ? 220 : 124;
     const height = big ? 175 : 114;
-    const padX = big ? 30 : 18;
     const padY = big ? 28 : 20;
     const cols = 5;
     const rows = 4;
-    const colGap = (width - padX * 2) / cols;
-    const rowGap = (height - padY - 20) / rows;
-
     const minFret = Math.max(1, voicing.baseFret);
     const showNut = voicing.baseFret <= 1;
+    const padRight = big ? 30 : 18;
+    const padLeft = showNut ? padRight : (big ? 46 : 32);
+    const colGap = (width - padLeft - padRight) / cols;
+    const rowGap = (height - padY - 20) / rows;
 
     const svg = el("svg", {
       viewBox: "0 0 " + width + " " + height,
@@ -160,7 +160,8 @@
 
     if (!showNut) {
       const ft = el("text", {
-        x: 6, y: padY + rowGap * 0.65,
+        x: big ? 8 : 4,
+        y: padY + rowGap * 0.5 + (big ? 4 : 3),
         class: "cd-fretnum"
       }, svg);
       ft.textContent = minFret + "fr";
@@ -169,13 +170,13 @@
     for (let r = 0; r <= rows; r++) {
       const y = padY + r * rowGap;
       el("line", {
-        x1: padX, y1: y, x2: padX + cols * colGap, y2: y,
+        x1: padLeft, y1: y, x2: padLeft + cols * colGap, y2: y,
         class: (r === 0 && showNut) ? "cd-nut" : "cd-fret"
       }, svg);
     }
 
     for (let c = 0; c <= cols; c++) {
-      const x = padX + c * colGap;
+      const x = padLeft + c * colGap;
       el("line", { x1: x, y1: padY, x2: x, y2: padY + rows * rowGap, class: "cd-string" }, svg);
     }
 
@@ -183,7 +184,7 @@
     voicing.notes.forEach(function (n) { activeMap[n.stringIndex] = n; });
 
     for (let s = 0; s < 6; s++) {
-      const x = padX + (5 - s) * colGap;
+      const x = padLeft + (5 - s) * colGap;
       const n = activeMap[s];
       if (!n) {
         const m = el("text", { x: x, y: padY - 6, "text-anchor": "middle", class: "cd-mute" }, svg);
